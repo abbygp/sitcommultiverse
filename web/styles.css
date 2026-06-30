@@ -1,0 +1,653 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface-2: #222733;
+  --border: #2a2f3d;
+  --text: #e8eaef;
+  --muted: #9aa3b5;
+  --accent: #7c9cff;
+  --accent-soft: color-mix(in srgb, var(--accent) 18%, transparent);
+  --header-glow: color-mix(in srgb, var(--accent) 30%, transparent);
+  --theme-transition: 0.45s ease;
+  --font-display: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: var(--font-display);
+}
+
+/* Brooklyn Nine-Nine — precinct navy + badge gold */
+body[data-show-theme="brooklyn-nine-nine"] {
+  --bg: #08111f;
+  --surface: #0f1c33;
+  --surface-2: #152845;
+  --border: #1e3a5f;
+  --text: #f2f6ff;
+  --muted: #8fa8c9;
+  --accent: #f0b429;
+  --accent-soft: rgba(240, 180, 41, 0.16);
+  --header-glow: rgba(240, 180, 41, 0.35);
+}
+
+/* New Girl — warm loft coral */
+body[data-show-theme="new-girl"] {
+  --bg: #1f120c;
+  --surface: #2e1a12;
+  --surface-2: #3d2318;
+  --border: #5a3424;
+  --text: #fff4ed;
+  --muted: #c9a08a;
+  --accent: #e8784a;
+  --accent-soft: rgba(232, 120, 74, 0.18);
+  --header-glow: rgba(232, 120, 74, 0.32);
+}
+
+/* The Office — corporate gray-blue */
+body[data-show-theme="the-office"] {
+  --bg: #141619;
+  --surface: #1f2329;
+  --surface-2: #2a3038;
+  --border: #3a424f;
+  --text: #eef1f5;
+  --muted: #9aa3b0;
+  --accent: #5b8fd4;
+  --accent-soft: rgba(91, 143, 212, 0.18);
+  --header-glow: rgba(91, 143, 212, 0.3);
+}
+
+/* Parks and Recreation — civic green */
+body[data-show-theme="parks-and-rec"] {
+  --bg: #0b1510;
+  --surface: #12261a;
+  --surface-2: #1a3322;
+  --border: #264d33;
+  --text: #edf8f0;
+  --muted: #8fbf9a;
+  --accent: #5cb85c;
+  --accent-soft: rgba(92, 184, 92, 0.18);
+  --header-glow: rgba(92, 184, 92, 0.32);
+}
+
+/* Modern Family — suburban purple */
+body[data-show-theme="modern-family"] {
+  --bg: #120e1c;
+  --surface: #1c1629;
+  --surface-2: #271f38;
+  --border: #3d3158;
+  --text: #f4efff;
+  --muted: #b8a8d4;
+  --accent: #b07cff;
+  --accent-soft: rgba(176, 124, 255, 0.18);
+  --header-glow: rgba(176, 124, 255, 0.32);
+}
+
+/* Always Sunny — bar green */
+body[data-show-theme="always-sunny"] {
+  --bg: #101408;
+  --surface: #1a220e;
+  --surface-2: #243016;
+  --border: #3a4f22;
+  --text: #f2ffe8;
+  --muted: #a8c48a;
+  --accent: #8fd14a;
+  --accent-soft: rgba(143, 209, 74, 0.18);
+  --header-glow: rgba(143, 209, 74, 0.32);
+}
+
+/* Blended theme when a connection (edge) is selected */
+body[data-show-theme="connection"] {
+  --accent-soft: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  transition:
+    background-color var(--theme-transition),
+    color var(--theme-transition),
+    font-family var(--theme-transition);
+}
+
+h1,
+h2,
+.actor-name,
+.stat strong,
+.theme-badge,
+.tab {
+  font-family: var(--font-display);
+  transition: font-family var(--theme-transition);
+}
+
+/* Brooklyn Nine-Nine — Univers extended oblique title card */
+body[data-show-theme="brooklyn-nine-nine"] h1,
+body[data-show-theme="brooklyn-nine-nine"] .detail-header h2 {
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* New Girl — Chalet Comprimé thin condensed */
+body[data-show-theme="new-girl"] h1,
+body[data-show-theme="new-girl"] .detail-header h2 {
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+body[data-show-theme="new-girl"] .tagline,
+body[data-show-theme="new-girl"] .graph-hint {
+  font-weight: 300;
+  letter-spacing: 0.06em;
+}
+
+/* The Office — American Typewriter, lowercase logo */
+body[data-show-theme="the-office"] h1,
+body[data-show-theme="the-office"] .detail-header h2,
+body[data-show-theme="the-office"] .actor-name {
+  text-transform: lowercase;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Parks and Recreation — Champion Gothic woodtype poster */
+body[data-show-theme="parks-and-rec"] h1,
+body[data-show-theme="parks-and-rec"] .detail-header h2 {
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Modern Family — Didot serif titles, Helvetica-thin body */
+body[data-show-theme="modern-family"] h1,
+body[data-show-theme="modern-family"] .detail-header h2 {
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+body[data-show-theme="modern-family"] .tagline,
+body[data-show-theme="modern-family"] .stat span,
+body[data-show-theme="modern-family"] .graph-hint {
+  font-weight: 200;
+  letter-spacing: 0.04em;
+}
+
+/* Always Sunny — bold condensed */
+body[data-show-theme="always-sunny"] h1,
+body[data-show-theme="always-sunny"] .detail-header h2 {
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Graph nodes always use their show's title font on the bubble label */
+.node[data-show="Brooklyn Nine-Nine"] .node-label-text {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.node[data-show="New Girl"] .node-label-text {
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.node[data-show="The Office"] .node-label-text {
+  font-family: "Special Elite", "Courier New", monospace;
+  font-weight: 400;
+  text-transform: lowercase;
+  font-size: 10px;
+}
+
+.node[data-show="Parks and Recreation"] .node-label-text {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.node[data-show="Modern Family"] .node-label-text {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.node[data-show="It's Always Sunny in Philadelphia"] .node-label-text {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+header {
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--header-glow) 35%, transparent) 0%,
+    transparent 100%
+  );
+  transition:
+    border-color var(--theme-transition),
+    background var(--theme-transition);
+}
+
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.tagline {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.theme-badge {
+  display: inline-block;
+  margin: 0.65rem 0 0;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+  background: color-mix(in srgb, var(--badge-color, var(--accent)) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--badge-color, var(--accent)) 55%, transparent);
+  transition:
+    background var(--theme-transition),
+    border-color var(--theme-transition);
+}
+
+.view-tabs {
+  display: flex;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.25rem;
+}
+
+.tab {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.tab.active {
+  background: var(--accent);
+  color: #0f1117;
+  font-weight: 600;
+  transition: background var(--theme-transition);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  min-width: 8rem;
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition);
+}
+
+.stat strong {
+  display: block;
+  font-size: 1.25rem;
+  color: var(--accent);
+  transition: color var(--theme-transition);
+}
+
+.stat span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.status {
+  padding: 1.5rem;
+  color: var(--muted);
+}
+
+.status.error {
+  color: #ff8a8a;
+}
+
+.app {
+  padding-bottom: 2rem;
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.9fr);
+  gap: 1rem;
+  padding: 1rem 1.5rem 0;
+}
+
+.graph-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 0.5rem;
+  min-height: 520px;
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition),
+    box-shadow var(--theme-transition);
+}
+
+body[data-theme-mode="show"] .graph-wrap,
+body[data-theme-mode="connection"] .graph-wrap {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent),
+    0 12px 40px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+#graph {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.edge {
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0.55;
+  transition: opacity 0.15s, stroke-width 0.15s;
+  cursor: pointer;
+}
+
+.edge.highlight {
+  opacity: 1;
+}
+
+.edge.dim {
+  opacity: 0.12;
+}
+
+.edge-label-bg {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 1;
+  transition: stroke 0.15s, fill 0.15s;
+}
+
+.edge-label-group.highlight .edge-label-bg {
+  fill: color-mix(in srgb, var(--accent) 25%, var(--surface));
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.edge-label-group.dim {
+  opacity: 0.35;
+}
+
+.edge-label {
+  fill: var(--text);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.node-circle {
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 3;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.node-label-wrap {
+  pointer-events: none;
+}
+
+.node-label-text {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #111;
+  font-weight: 700;
+  line-height: 1.15;
+  padding: 4px;
+  overflow: hidden;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+.node-label-text--lg {
+  font-size: 12px;
+}
+
+.node-label-text--md {
+  font-size: 11px;
+}
+
+.node-label-text--sm {
+  font-size: 9.5px;
+  line-height: 1.1;
+}
+
+.node-label {
+  fill: #111;
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.node.highlight .node-circle {
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+.node.dim {
+  opacity: 0.35;
+}
+
+.graph-hint {
+  margin: 0.25rem 0 0.75rem;
+  padding: 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.detail-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem;
+  max-height: 560px;
+  overflow: auto;
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition);
+}
+
+.detail-placeholder,
+.detail-header p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.detail-header h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+.detail-actors {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.actors-view {
+  padding-top: 1rem;
+}
+
+.actors {
+  display: grid;
+  gap: 1rem;
+  padding: 0 1.5rem;
+}
+
+.actor-card {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  transition:
+    background-color var(--theme-transition),
+    border-color var(--theme-transition);
+}
+
+.actor-card.compact {
+  grid-template-columns: 48px 1fr;
+  padding: 0.75rem;
+}
+
+.actor-card img,
+.actor-card .avatar-placeholder {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--border);
+}
+
+.actor-card.compact img,
+.actor-card.compact .avatar-placeholder {
+  width: 48px;
+  height: 48px;
+}
+
+.avatar-placeholder {
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  color: var(--muted);
+}
+
+.actor-name {
+  margin: 0;
+  font-size: 1.05rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.show-count {
+  margin: 0.15rem 0 0.5rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+  transition: color var(--theme-transition);
+}
+
+.role-picker {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.role-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.role-show {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  color: var(--text);
+  background: color-mix(in srgb, var(--chip-color) 25%, transparent);
+  border: 1px solid color-mix(in srgb, var(--chip-color) 55%, transparent);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.role-show:hover {
+  background: color-mix(in srgb, var(--chip-color) 40%, transparent);
+}
+
+.role-show.active {
+  background: color-mix(in srgb, var(--chip-color) 55%, transparent);
+  border-color: var(--chip-color);
+  transform: translateY(-1px);
+}
+
+.role-reveal {
+  margin: 0;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  background: var(--surface-2, #222733);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.role-reveal strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.role-reveal-show {
+  color: var(--accent);
+  transition: color var(--theme-transition);
+}
+
+.appearances {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.appearances li {
+  margin-bottom: 0.2rem;
+}
+
+@media (max-width: 900px) {
+  .map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-panel {
+    max-height: none;
+  }
+}

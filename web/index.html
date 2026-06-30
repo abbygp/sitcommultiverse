@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sitcom Multiverse Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Bebas+Neue&family=Cormorant+Garamond:wght@400;500;600&family=Josefin+Sans:wght@300;400;600&family=Raleway:wght@200;300;400;600&family=Special+Elite&display=swap"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-show-theme="multiverse" data-theme-mode="default">
+    <header>
+      <div class="header-row">
+        <div>
+          <h1>Sitcom Multiverse Tracker</h1>
+          <p class="tagline">See how sitcoms connect through shared cast</p>
+          <p id="theme-badge" class="theme-badge" hidden aria-live="polite"></p>
+        </div>
+        <nav class="view-tabs" aria-label="View mode">
+          <button type="button" class="tab active" data-view="map">Multiverse Map</button>
+          <button type="button" class="tab" data-view="actors">Actor List</button>
+        </nav>
+      </div>
+    </header>
+
+    <section id="stats" class="stats" hidden></section>
+
+    <div id="status" class="status">Loading overlap data…</div>
+
+    <div id="app" class="app" hidden>
+      <section id="map-view" class="map-view">
+        <div class="map-layout">
+          <div class="graph-wrap">
+            <svg id="graph" viewBox="0 0 800 600" role="img" aria-label="Show connection graph"></svg>
+            <p class="graph-hint">Click a show or connection to explore shared actors</p>
+          </div>
+          <aside id="detail-panel" class="detail-panel">
+            <p class="detail-placeholder">Select a show or connection to see who links them.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="actors-view" class="actors-view" hidden>
+        <main id="actors" class="actors"></main>
+      </section>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
